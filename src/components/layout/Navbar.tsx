@@ -63,16 +63,16 @@ export function Navbar({
           : 'bg-[#FFFFFF]/78 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-[68px] lg:px-10">
         {/* Bold uppercase wordmark */}
         <Link
           to="/"
           onClick={() => handleNavClick('home')}
-          className="group flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-[#00171F]"
+          className="group flex items-center gap-2.5 text-base font-bold uppercase tracking-[0.16em] text-[#00171F] sm:text-lg lg:gap-2 lg:text-sm"
         >
           <span>{profile.displayName}</span>
           <span
-            className="h-1.5 w-1.5 rounded-full bg-[#FFC107] transition-transform group-hover:scale-125"
+            className="h-2 w-2 rounded-full bg-[#FFC107] transition-transform group-hover:scale-125 lg:h-1.5 lg:w-1.5"
             aria-hidden="true"
           />
         </Link>
@@ -124,21 +124,21 @@ export function Navbar({
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#FFFBF0] text-[#00171F] lg:hidden"
+          className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#FFFBF0] text-[#00171F] lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
       {/* Mobile-only always-visible centered horizontal tab bar (desktop unchanged) */}
       <nav
         aria-label="Mobile section tabs"
-        className="no-scrollbar overflow-x-auto border-t border-[#E2E8F0]/70 bg-[#FFFFFF]/95 py-1.5 lg:hidden"
+        className="no-scrollbar overflow-x-auto border-t border-[#E2E8F0]/70 bg-[#FFFFFF]/95 py-2.5 lg:hidden"
       >
-        <div className="mx-auto flex w-max items-center gap-1 px-3">
+        <div className="mx-auto flex w-max items-center gap-1.5 px-4 sm:gap-2">
           {navLinks.map((item) => {
             const isActive = currentTab === item.id;
             return (
@@ -147,14 +147,14 @@ export function Navbar({
                 type="button"
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative shrink-0 whitespace-nowrap px-3 py-2 text-[13px] font-medium tracking-wide transition-colors ${
-                  isActive ? 'text-[#00171F]' : 'text-[#5E6472]'
+                className={`relative shrink-0 whitespace-nowrap px-3.5 py-2.5 text-[15px] font-medium tracking-wide transition-colors sm:px-4 sm:text-base ${
+                  isActive ? 'font-semibold text-[#00171F]' : 'text-[#5E6472]'
                 }`}
               >
                 {item.label}
                 {isActive ? (
                   <span
-                    className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-[#FFC107]"
+                    className="absolute inset-x-3.5 bottom-0.5 h-[3px] rounded-full bg-[#FFC107] sm:inset-x-4"
                     aria-hidden="true"
                   />
                 ) : null}

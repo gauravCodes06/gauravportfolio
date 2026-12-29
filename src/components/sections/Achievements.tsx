@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -10,6 +10,8 @@ import {
   ExternalLink,
   Images,
   MapPin,
+  Pause,
+  Play,
   Trophy,
   Users,
   X,
@@ -17,22 +19,87 @@ import {
 import { achievements } from '../../data';
 import { Badge } from '../ui/Badge';
 
+const AUTO_ADVANCE_MS = 2000;
+const SWIPE_THRESHOLD_PX = 45;
+
+const mobileCardVariants = {
+  enter: (dir: 1 | -1) => ({ opacity: 0, x: dir * 64 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: 1 | -1) => ({ opacity: 0, x: dir * -64 }),
+};
+
+const desktopDeckVariants = {
+  enter: (dir: 1 | -1) => ({
+    opacity: 0,
+    x: dir * 280,
+    scale: 0.78,
+    rotate: dir * 10,
+    zIndex: 5,
+  }),
+  center: ({
+    offset,
+    isCenter,
+  }: {
+    offset: number;
+    isCenter: boolean;
+  }) => ({
+    x: offset * 185,
+    scale: isCenter ? 1 : 0.84,
+    opacity: isCenter ? 1 : 0.45,
+    rotate: offset * 6,
+    zIndex: isCenter ? 20 : 10,
+  }),
+  exit: (dir: 1 | -1) => ({
+    opacity: 0,
+    x: dir * -280,
+    scale: 0.78,
+    rotate: dir * -10,
+    zIndex: 1,
+  }),
+};
+
 export function Achievements() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [photoIdx, setPhotoIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isInteracting, setIsInteracting] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  );
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const total = achievements.length;
   const active = achievements[activeIdx];
   const activePhotos = active.photos ?? (active.photoUrl ? [active.photoUrl] : []);
 
-  const prev = () => {
+  const prev = useCallback(() => {
+    setDirection(-1);
     setPhotoIdx(0);
     setActiveIdx((i) => (i - 1 + total) % total);
-  };
-  const next = () => {
+  }, [total]);
+
+  const next = useCallback(() => {
+    setDirection(1);
     setPhotoIdx(0);
     setActiveIdx((i) => (i + 1) % total);
+  }, [total]);
+
+  const getOffset = (idx: number) => {
+    let diff = idx - activeIdx;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
+
+  const selectIdx = (idx: number) => {
+    if (idx === activeIdx) return;
+    setDirection(getOffset(idx) < 0 ? -1 : 1);
+    setPhotoIdx(0);
+    setActiveIdx(idx);
   };
 
   const openModal = (idx?: number) => {
@@ -44,6 +111,26 @@ export function Achievements() {
   };
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (modalOpen || isPaused || isInteracting || prefersReducedMotion || total <= 1) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setPhotoIdx(0);
+      setActiveIdx((i) => (i + 1) % total);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearInterval(timer);
+  }, [modalOpen, isPaused, isInteracting, prefersReducedMotion, total, activeIdx]);
+
+  useEffect(() => {
     if (!modalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setModalOpen(false);
@@ -52,11 +139,33 @@ export function Achievements() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [modalOpen]);
 
-  const getOffset = (idx: number) => {
-    let diff = idx - activeIdx;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    return diff;
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    setIsInteracting(true);
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    setIsInteracting(false);
+    const touch = e.changedTouches[0];
+    if (!start || !touch) return;
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < 0) {
+        next();
+      } else {
+        prev();
+      }
+    }
+  };
+
+  const handleTouchCancel = () => {
+    touchStartRef.current = null;
+    setIsInteracting(false);
   };
 
   return (
@@ -147,44 +256,57 @@ export function Achievements() {
           </div>
 
           {/* Right 3D Orbital / Fanned Card Deck */}
-          <div className="lg:col-span-7">
+          <div
+            className="lg:col-span-7"
+            onMouseEnter={() => setIsInteracting(true)}
+            onMouseLeave={() => setIsInteracting(false)}
+          >
             {/* Mobile single active card (zero clipping on narrow phones) */}
-            <div className="sm:hidden">
-              <AnimatePresence mode="wait">
+            <div
+              className="touch-pan-y select-none sm:hidden"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={handleTouchCancel}
+            >
+              <AnimatePresence mode="wait" custom={direction}>
                 <motion.button
                   key={active.id}
                   type="button"
+                  custom={direction}
+                  variants={mobileCardVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => openModal(activeIdx)}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22 }}
-                  className="mx-auto flex min-h-[250px] w-full max-w-[340px] flex-col justify-between rounded-2xl border border-[#B45309]/70 bg-[#FFFFFF] p-6 text-left shadow-xl shadow-slate-900/10"
+                  className="mx-auto flex min-h-[340px] w-full max-w-[400px] flex-col justify-between rounded-3xl border border-[#B45309]/70 bg-[#FFFFFF] p-7 text-left shadow-xl shadow-slate-900/10"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFC107] text-[#00171F]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFC107] text-[#00171F]">
                       {active.prize ? (
-                        <Trophy className="h-5 w-5" aria-hidden="true" />
+                        <Trophy className="h-7 w-7" aria-hidden="true" />
                       ) : (
-                        <Award className="h-5 w-5" aria-hidden="true" />
+                        <Award className="h-7 w-7" aria-hidden="true" />
                       )}
                     </div>
-                    <span className="font-mono text-xs text-[#B45309]">
+                    <span className="font-mono text-xs font-medium text-[#B45309]">
                       0{activeIdx + 1} / 0{total}
                     </span>
                   </div>
 
                   <div>
-                    <p className="text-xl font-bold tracking-tight text-[#00171F] leading-tight">
+                    <p className="text-2xl font-bold tracking-tight text-[#00171F] leading-tight sm:text-3xl">
                       {active.prize || active.roleOrPlacement}
                     </p>
-                    <p className="mt-2 text-sm font-semibold text-[#B45309]">
+                    <p className="mt-2.5 text-base font-semibold text-[#B45309]">
                       {active.title}
                     </p>
-                    <p className="mt-1 text-xs text-[#5E6472]">{active.organization}</p>
-                    <p className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#00171F]">
+                    <p className="mt-1.5 text-sm text-[#5E6472] leading-relaxed">
+                      {active.organization}
+                    </p>
+                    <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00171F]">
                       <span>Tap to view details</span>
-                      <ArrowUpRight className="h-3 w-3 text-[#B45309]" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
                     </p>
                   </div>
                 </motion.button>
@@ -192,97 +314,121 @@ export function Achievements() {
             </div>
 
             {/* Tablet / Desktop 3D Fanned Card Deck */}
-            <div className="relative mx-auto hidden h-[360px] max-w-xl items-center justify-center sm:flex">
-              {achievements.map((item, idx) => {
-                const offset = getOffset(idx);
-                const isCenter = offset === 0;
-                const isVisible = Math.abs(offset) <= 1;
-                if (!isVisible) return null;
+            <div
+              className="relative mx-auto hidden h-[430px] max-w-2xl touch-pan-y select-none items-center justify-center sm:flex lg:h-[450px]"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={handleTouchCancel}
+            >
+              <AnimatePresence initial={false} custom={direction}>
+                {achievements.map((item, idx) => {
+                  const offset = getOffset(idx);
+                  const isCenter = offset === 0;
+                  const isVisible = Math.abs(offset) <= 1;
+                  if (!isVisible) return null;
 
-                return (
-                  <motion.button
-                    key={item.id}
-                    type="button"
-                    onClick={() => (isCenter ? openModal(idx) : (setPhotoIdx(0), setActiveIdx(idx)))}
-                    aria-pressed={isCenter}
-                    aria-label={
-                      isCenter
-                        ? `Open full details and photos for ${item.title}`
-                        : `Select ${item.title}`
-                    }
-                    initial={false}
-                    animate={{
-                      x: offset * 155,
-                      scale: isCenter ? 1 : 0.84,
-                      opacity: isCenter ? 1 : 0.42,
-                      rotate: offset * 6,
-                      zIndex: isCenter ? 20 : 10,
-                    }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-                    className={`absolute flex h-[280px] w-[240px] flex-col justify-between rounded-2xl border p-6 text-left shadow-2xl transition-colors sm:h-[300px] sm:w-[270px] ${
-                      isCenter
-                        ? 'cursor-pointer border-[#B45309]/70 bg-[#FFFFFF] shadow-slate-900/15 hover:border-[#FFC107]'
-                        : 'cursor-pointer border-[#E2E8F0] bg-[#FFFBF0] shadow-slate-900/5 hover:opacity-75'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFC107] text-[#00171F]">
-                        {item.prize ? (
-                          <Trophy className="h-5 w-5" aria-hidden="true" />
-                        ) : (
-                          <Award className="h-5 w-5" aria-hidden="true" />
-                        )}
+                  return (
+                    <motion.button
+                      key={item.id}
+                      type="button"
+                      custom={direction}
+                      variants={desktopDeckVariants}
+                      initial="enter"
+                      animate={{
+                        x: offset * 185,
+                        scale: isCenter ? 1 : 0.84,
+                        opacity: isCenter ? 1 : 0.45,
+                        rotate: offset * 6,
+                        zIndex: isCenter ? 20 : 10,
+                      }}
+                      exit="exit"
+                      onClick={() => (isCenter ? openModal(idx) : selectIdx(idx))}
+                      aria-pressed={isCenter}
+                      aria-label={
+                        isCenter
+                          ? `Open full details and photos for ${item.title}`
+                          : `Select ${item.title}`
+                      }
+                      transition={{ type: 'spring', stiffness: 250, damping: 28 }}
+                      className={`absolute flex h-[350px] w-[290px] flex-col justify-between rounded-3xl border p-7 text-left shadow-2xl transition-colors sm:h-[385px] sm:w-[330px] ${
+                        isCenter
+                          ? 'cursor-pointer border-[#B45309]/70 bg-[#FFFFFF] shadow-slate-900/15 hover:border-[#FFC107]'
+                          : 'cursor-pointer border-[#E2E8F0] bg-[#FFFBF0] shadow-slate-900/5 hover:opacity-75'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFC107] text-[#00171F]">
+                          {item.prize ? (
+                            <Trophy className="h-7 w-7" aria-hidden="true" />
+                          ) : (
+                            <Award className="h-7 w-7" aria-hidden="true" />
+                          )}
+                        </div>
+                        <span className="font-mono text-xs font-medium text-[#B45309]">
+                          0{idx + 1}
+                        </span>
                       </div>
-                      <span className="font-mono text-xs text-[#B45309]">
-                        0{idx + 1}
-                      </span>
-                    </div>
 
-                    <div>
-                      <p className="text-xl font-bold tracking-tight text-[#00171F] sm:text-2xl leading-tight line-clamp-2">
-                        {item.prize || item.roleOrPlacement}
-                      </p>
-                      <p className="mt-2 text-sm font-semibold text-[#B45309]">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 line-clamp-2 text-xs text-[#5E6472]">
-                        {item.organization}
-                      </p>
-                      {isCenter ? (
-                        <p className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#00171F]">
-                          <span>Tap to view details</span>
-                          <ArrowUpRight className="h-3 w-3 text-[#B45309]" aria-hidden="true" />
+                      <div>
+                        <p className="text-2xl font-bold tracking-tight text-[#00171F] sm:text-[1.7rem] leading-tight line-clamp-2">
+                          {item.prize || item.roleOrPlacement}
                         </p>
-                      ) : null}
-                    </div>
-                  </motion.button>
-                );
-              })}
+                        <p className="mt-2.5 text-base font-semibold text-[#B45309]">
+                          {item.title}
+                        </p>
+                        <p className="mt-1.5 line-clamp-2 text-sm text-[#5E6472] leading-relaxed">
+                          {item.organization}
+                        </p>
+                        {isCenter ? (
+                          <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00171F]">
+                            <span>Tap to view details</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" />
+                          </p>
+                        ) : null}
+                      </div>
+                    </motion.button>
+                  );
+                })}
+              </AnimatePresence>
             </div>
 
             {/* Bottom pill controls */}
-            <div className="mt-4 flex items-center justify-center">
-              <div className="inline-flex items-center gap-3 rounded-full border border-[#E2E8F0] bg-[#FFFBF0] px-3 py-1.5">
+            <div className="mt-5 flex items-center justify-center">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#FFFBF0] px-3 py-2 sm:gap-3 sm:px-4">
                 <button
                   type="button"
                   onClick={prev}
                   aria-label="Previous achievement"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#5E6472] transition-colors hover:bg-[#FFFFFF] hover:text-[#00171F]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-[#5E6472] transition-colors hover:bg-[#FFFFFF] hover:text-[#00171F]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => openModal(activeIdx)}
-                  className="px-2 font-mono text-xs font-medium text-[#00171F] transition-colors hover:text-[#B45309]"
+                  className="px-2 font-mono text-xs font-medium text-[#00171F] transition-colors hover:text-[#B45309] sm:text-sm"
                 >
                   Browse highlights
                 </button>
+                {!prefersReducedMotion ? (
+                  <button
+                    type="button"
+                    onClick={() => setIsPaused((p) => !p)}
+                    aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] text-[#00171F] transition-colors hover:border-[#FFC107] hover:text-[#B45309]"
+                  >
+                    {isPaused ? (
+                      <Play className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Pause className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={next}
                   aria-label="Next achievement"
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-[#5E6472] transition-colors hover:bg-[#FFFFFF] hover:text-[#00171F]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-[#5E6472] transition-colors hover:bg-[#FFFFFF] hover:text-[#00171F]"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -290,17 +436,14 @@ export function Achievements() {
             </div>
 
             {/* Compact quick-index dots */}
-            <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               {achievements.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => {
-                    setPhotoIdx(0);
-                    setActiveIdx(idx);
-                  }}
+                  onClick={() => selectIdx(idx)}
                   aria-label={`Select ${item.title}`}
-                  className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
+                  className={`min-h-[34px] min-w-[42px] rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
                     idx === activeIdx
                       ? 'border-[#FFC107] bg-[#FFC107]/25 text-[#00171F] font-semibold'
                       : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#5E6472] hover:text-[#00171F]'
