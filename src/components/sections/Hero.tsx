@@ -81,16 +81,16 @@ export function Hero({
         </div>
       </motion.div>
 
-      {/* Left editorial stack — mobile/tablet fills screen boldly; desktop unchanged */}
+      {/* Left editorial stack — mobile/tablet extra-large full-screen; desktop unchanged */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-12 sm:px-10 sm:py-16 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-[680px] text-center lg:mx-0 lg:max-w-[540px] lg:text-left">
-          {/* Mobile/tablet-only large crisp framed profile photo */}
+        <div className="mx-auto max-w-[780px] text-center lg:mx-0 lg:max-w-[540px] lg:text-left">
+          {/* Mobile/tablet-only extra-large crisp framed profile photo */}
           {profile.photoUrl ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto mb-7 h-44 w-44 overflow-hidden rounded-full border-4 border-[#FFC107] bg-[#FFFBF0] shadow-xl shadow-slate-900/12 ring-8 ring-[#FFC107]/12 sm:mb-8 sm:h-52 sm:w-52 lg:hidden"
+              className="mx-auto mb-8 h-52 w-52 overflow-hidden rounded-full border-4 border-[#FFC107] bg-[#FFFBF0] shadow-xl shadow-slate-900/12 ring-[10px] ring-[#FFC107]/15 sm:mb-9 sm:h-64 sm:w-64 lg:hidden"
             >
               <img
                 src={profile.photoUrl}
@@ -104,7 +104,7 @@ export function Hero({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#B45309] sm:text-sm lg:text-xs lg:font-medium lg:tracking-[0.2em]"
+            className="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-[#B45309] sm:text-base lg:text-xs lg:font-medium lg:tracking-[0.2em]"
           >
             Software Developer · Pune, India
           </motion.p>
@@ -113,7 +113,7 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 text-5xl font-bold tracking-[-0.03em] text-[#00171F] sm:text-6xl lg:mt-4 lg:text-[3.75rem] lg:font-semibold leading-[1.05]"
+            className="mt-4 text-6xl font-bold tracking-[-0.03em] text-[#00171F] sm:text-7xl lg:mt-4 lg:text-[3.75rem] lg:font-semibold leading-[1.04]"
           >
             Gaurav Mali
           </motion.h1>
@@ -122,7 +122,7 @@ export function Hero({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.12 }}
-            className="mt-3 text-lg font-medium tracking-[-0.01em] text-[#00171F]/85 sm:text-2xl lg:text-xl lg:text-[#00171F]/80"
+            className="mt-4 text-xl font-medium tracking-[-0.01em] text-[#00171F]/85 sm:text-3xl lg:mt-3 lg:text-xl lg:text-[#00171F]/80"
           >
             Building Ideas. Engineering Possibilities.
           </motion.p>
@@ -131,17 +131,17 @@ export function Hero({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.18 }}
-            className="mx-auto mt-6 max-w-[54ch] text-base text-[#5E6472] leading-[1.75] sm:text-lg lg:mx-0 lg:max-w-[48ch] lg:text-[15px] lg:leading-[1.7]"
+            className="mx-auto mt-6 max-w-[56ch] text-lg text-[#5E6472] leading-[1.75] sm:text-xl lg:mx-0 lg:max-w-[48ch] lg:text-[15px] lg:leading-[1.7]"
           >
             {profile.heroSummary}
           </motion.p>
 
-          {/* Clean Action Hierarchy — bold full-scale buttons on mobile/tablet, compact on desktop */}
+          {/* Clean Action Hierarchy — bold extra-large buttons on mobile/tablet, compact on desktop */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.24 }}
-            className="mt-9 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:justify-start"
+            className="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 lg:mt-9 lg:justify-start lg:gap-4"
           >
             <motion.button
               type="button"
@@ -149,7 +149,7 @@ export function Hero({
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-              className="group inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#00171F] px-8 py-3.5 text-base font-semibold text-[#FFFFFF] shadow-md transition-colors hover:bg-[#0B2D3A] sm:w-auto lg:min-h-[46px] lg:px-6 lg:py-2.5 lg:text-sm lg:font-medium lg:shadow-sm"
+              className="group inline-flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-full bg-[#00171F] px-9 py-4 text-base font-semibold text-[#FFFFFF] shadow-md transition-colors hover:bg-[#0B2D3A] sm:w-auto sm:text-lg lg:min-h-[46px] lg:gap-2 lg:px-6 lg:py-2.5 lg:text-sm lg:font-medium lg:shadow-sm"
             >
               <span>Explore Work</span>
               <ArrowRight
@@ -164,7 +164,7 @@ export function Hero({
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-              className="inline-flex min-h-[54px] w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-[#FFFFFF] px-8 py-3.5 text-base font-semibold text-[#00171F] transition-colors hover:border-[#00171F] sm:w-auto lg:min-h-[46px] lg:px-6 lg:py-2.5 lg:text-sm lg:font-medium"
+              className="inline-flex min-h-[58px] w-full items-center justify-center rounded-full border-2 border-[#CBD5E1] bg-[#FFFFFF] px-9 py-4 text-base font-semibold text-[#00171F] transition-colors hover:border-[#00171F] sm:w-auto sm:text-lg lg:min-h-[46px] lg:border lg:px-6 lg:py-2.5 lg:text-sm lg:font-medium"
             >
               Get in Touch
             </motion.button>
@@ -172,9 +172,9 @@ export function Hero({
             <button
               type="button"
               onClick={onResumeClick}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 px-3 text-base font-semibold text-[#5E6472] underline-offset-4 transition-colors hover:text-[#00171F] hover:underline lg:min-h-[44px] lg:gap-1.5 lg:px-2 lg:text-sm lg:font-medium"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 px-3 text-base font-semibold text-[#5E6472] underline-offset-4 transition-colors hover:text-[#00171F] hover:underline sm:text-lg lg:min-h-[44px] lg:gap-1.5 lg:px-2 lg:text-sm lg:font-medium"
             >
-              <ArrowDown className="h-4 w-4 text-[#B45309] lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+              <ArrowDown className="h-5 w-5 text-[#B45309] lg:h-3.5 lg:w-3.5" aria-hidden="true" />
               <span>Resume</span>
             </button>
           </motion.div>
@@ -184,7 +184,7 @@ export function Hero({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.32 }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-8 border-t border-[#E2E8F0] pt-6 text-base text-[#5E6472] lg:mt-10 lg:justify-start lg:gap-6 lg:text-sm"
+            className="mt-10 flex flex-wrap items-center justify-center gap-9 border-t border-[#E2E8F0] pt-7 text-base text-[#5E6472] sm:text-lg lg:mt-10 lg:justify-start lg:gap-6 lg:pt-6 lg:text-sm"
             aria-label="Social links"
           >
             <a
