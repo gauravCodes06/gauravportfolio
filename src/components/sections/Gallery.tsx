@@ -272,7 +272,7 @@ export function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxPhoto(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#00171F]/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#00171F]/80 p-2.5 backdrop-blur-sm sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-label={lightboxPhoto.photos[lightboxPhoto.index].caption}
@@ -283,9 +283,9 @@ export function Gallery() {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl"
+              className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl sm:max-h-[92vh] sm:rounded-3xl"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-[#E2E8F0] bg-[#FFFBF0] px-5 py-3.5">
+              <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#FFFBF0] px-4 py-3 sm:gap-4 sm:px-5 sm:py-3.5">
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B45309]">
                     {lightboxPhoto.sectionTitle} · {lightboxPhoto.index + 1} /{' '}

@@ -37,7 +37,7 @@ export function Experience() {
           </div>
 
           <div
-            className="inline-flex w-fit items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#FFFFFF] p-1"
+            className="inline-flex w-full max-w-xs items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#FFFFFF] p-1 sm:w-fit sm:max-w-none"
             role="group"
             aria-label="Filter timeline"
           >
@@ -45,7 +45,7 @@ export function Experience() {
               type="button"
               onClick={() => setFilter('experience')}
               aria-pressed={filter === 'experience'}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:min-h-[40px] sm:flex-none sm:gap-2 sm:px-5 ${
                 filter === 'experience'
                   ? 'bg-[#FFC107] text-[#00171F]'
                   : 'text-[#5E6472] hover:text-[#00171F]'
@@ -59,7 +59,7 @@ export function Experience() {
               type="button"
               onClick={() => setFilter('education')}
               aria-pressed={filter === 'education'}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:min-h-[40px] sm:flex-none sm:gap-2 sm:px-5 ${
                 filter === 'education'
                   ? 'bg-[#FFC107] text-[#00171F]'
                   : 'text-[#5E6472] hover:text-[#00171F]'

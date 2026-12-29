@@ -63,7 +63,7 @@ export function Achievements() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="overflow-hidden border-b border-[#E2E8F0] bg-[#FFFFFF] py-20 sm:py-28"
+      className="overflow-hidden border-b border-[#E2E8F0] bg-[#FFFFFF] py-12 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -148,7 +148,51 @@ export function Achievements() {
 
           {/* Right 3D Orbital / Fanned Card Deck */}
           <div className="lg:col-span-7">
-            <div className="relative mx-auto flex h-[340px] max-w-xl items-center justify-center sm:h-[360px]">
+            {/* Mobile single active card (zero clipping on narrow phones) */}
+            <div className="sm:hidden">
+              <AnimatePresence mode="wait">
+                <motion.button
+                  key={active.id}
+                  type="button"
+                  onClick={() => openModal(activeIdx)}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22 }}
+                  className="mx-auto flex min-h-[250px] w-full max-w-[340px] flex-col justify-between rounded-2xl border border-[#B45309]/70 bg-[#FFFFFF] p-6 text-left shadow-xl shadow-slate-900/10"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFC107] text-[#00171F]">
+                      {active.prize ? (
+                        <Trophy className="h-5 w-5" aria-hidden="true" />
+                      ) : (
+                        <Award className="h-5 w-5" aria-hidden="true" />
+                      )}
+                    </div>
+                    <span className="font-mono text-xs text-[#B45309]">
+                      0{activeIdx + 1} / 0{total}
+                    </span>
+                  </div>
+
+                  <div>
+                    <p className="text-xl font-bold tracking-tight text-[#00171F] leading-tight">
+                      {active.prize || active.roleOrPlacement}
+                    </p>
+                    <p className="mt-2 text-sm font-semibold text-[#B45309]">
+                      {active.title}
+                    </p>
+                    <p className="mt-1 text-xs text-[#5E6472]">{active.organization}</p>
+                    <p className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#00171F]">
+                      <span>Tap to view details</span>
+                      <ArrowUpRight className="h-3 w-3 text-[#B45309]" aria-hidden="true" />
+                    </p>
+                  </div>
+                </motion.button>
+              </AnimatePresence>
+            </div>
+
+            {/* Tablet / Desktop 3D Fanned Card Deck */}
+            <div className="relative mx-auto hidden h-[360px] max-w-xl items-center justify-center sm:flex">
               {achievements.map((item, idx) => {
                 const offset = getOffset(idx);
                 const isCenter = offset === 0;
@@ -278,7 +322,7 @@ export function Achievements() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setModalOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#00171F]/70 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#00171F]/70 p-2.5 backdrop-blur-sm sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="highlight-modal-title"
@@ -289,10 +333,10 @@ export function Achievements() {
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl"
+              className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl sm:max-h-[90vh] sm:rounded-3xl"
             >
               {/* Modal Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] bg-[#FFFBF0] px-6 py-4">
+              <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] bg-[#FFFBF0] px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B45309]">
@@ -318,7 +362,7 @@ export function Achievements() {
               </div>
 
               {/* Scrollable Body */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto p-4 space-y-5 sm:p-6 sm:space-y-6">
                 {/* Verified LinkedIn Photo Carousel */}
                 {activePhotos.length > 0 ? (
                   <div className="space-y-3">
@@ -418,7 +462,7 @@ export function Achievements() {
               </div>
 
               {/* Modal Footer */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] bg-[#FFFBF0] px-6 py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E2E8F0] bg-[#FFFBF0] px-4 py-3 sm:gap-3 sm:px-6 sm:py-3.5">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"

@@ -138,13 +138,13 @@ export function Contact({ onResumeClick }: ContactProps) {
               out directly or send a validated message through the form.
             </p>
 
-            {/* Hairline-separated key-value rows */}
+            {/* Hairline-separated key-value rows (stacks cleanly on narrow phones) */}
             <div className="mt-8 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group flex min-h-[56px] items-center justify-between gap-4 py-3.5 transition-colors"
+                className="group flex min-h-[56px] flex-col items-start justify-center gap-1 py-3.5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4"
               >
                 <span className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#5E6472]">
                   <Linkedin className="h-4 w-4 text-[#B45309]" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function Contact({ onResumeClick }: ContactProps) {
                 </span>
               </a>
 
-              <div className="flex min-h-[56px] items-center justify-between gap-4 py-3.5">
+              <div className="flex min-h-[56px] flex-col items-start justify-center gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <span className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#5E6472]">
                   <Github className="h-4 w-4 text-[#B45309]" aria-hidden="true" />
                   <span>GitHub</span>
@@ -178,7 +178,7 @@ export function Contact({ onResumeClick }: ContactProps) {
                 )}
               </div>
 
-              <div className="flex min-h-[56px] items-center justify-between gap-4 py-3.5">
+              <div className="flex min-h-[56px] flex-col items-start justify-center gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <span className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#5E6472]">
                   <Mail className="h-4 w-4 text-[#B45309]" aria-hidden="true" />
                   <span>Email</span>
@@ -186,7 +186,7 @@ export function Contact({ onResumeClick }: ContactProps) {
                 {profile.emailConfigured ? (
                   <a
                     href={`mailto:${profile.email}`}
-                    className="truncate text-sm font-medium text-[#00171F] hover:text-[#B45309]"
+                    className="break-all text-sm font-medium text-[#00171F] hover:text-[#B45309] sm:truncate"
                   >
                     {profile.email}
                   </a>
@@ -198,14 +198,14 @@ export function Contact({ onResumeClick }: ContactProps) {
               </div>
 
               {profile.phone ? (
-                <div className="flex min-h-[56px] items-center justify-between gap-4 py-3.5">
+                <div className="flex min-h-[56px] flex-col items-start justify-center gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <span className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#5E6472]">
                     <Phone className="h-4 w-4 text-[#B45309]" aria-hidden="true" />
                     <span>Contact No.</span>
                   </span>
                   <a
                     href={`tel:+91${profile.phone}`}
-                    className="truncate text-sm font-medium text-[#00171F] hover:text-[#B45309]"
+                    className="text-sm font-medium text-[#00171F] hover:text-[#B45309]"
                   >
                     {profile.phone}
                   </a>
@@ -404,7 +404,7 @@ export function Contact({ onResumeClick }: ContactProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="group inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFC107] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#00171F] shadow-sm transition-colors hover:bg-[#E5AD06] disabled:opacity-60"
+                  className="group inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFC107] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#00171F] shadow-sm transition-colors hover:bg-[#E5AD06] disabled:opacity-60 sm:w-auto"
                 >
                   {submitting ? (
                     <>

@@ -124,13 +124,16 @@ export function AskGauravAI() {
   return (
     <>
       {/* Floating Trigger Button */}
-      <button
+      <motion.button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
+        whileHover={{ y: -2, scale: 1.02 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
         aria-expanded={open}
         aria-controls="ask-gaurav-ai-panel"
         aria-label={open ? 'Close Ask Gaurav AI assistant' : 'Open Ask Gaurav AI assistant'}
-        className="fixed bottom-5 right-5 z-50 inline-flex min-h-[52px] items-center gap-2.5 rounded-full border border-[#00171F] bg-[#00171F] px-5 py-3 text-sm font-semibold text-[#FFFFFF] shadow-xl shadow-slate-900/20 transition-all hover:bg-[#06242E]"
+        className="fixed bottom-4 right-4 z-50 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#00171F] bg-[#00171F] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] shadow-xl shadow-slate-900/20 transition-colors hover:bg-[#06242E] sm:bottom-5 sm:right-5 sm:min-h-[52px] sm:gap-2.5 sm:px-5 sm:py-3 sm:text-sm"
       >
         {open ? (
           <>
@@ -143,7 +146,7 @@ export function AskGauravAI() {
             <span className="tracking-wide">Ask Gaurav AI</span>
           </>
         )}
-      </button>
+      </motion.button>
 
       {/* Chat Drawer */}
       <AnimatePresence>
@@ -156,7 +159,7 @@ export function AskGauravAI() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-20 right-4 z-50 flex h-[min(78vh,620px)] w-[calc(100vw-2rem)] max-w-[420px] flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl shadow-slate-900/10 sm:right-5"
+            className="fixed bottom-[4.75rem] right-4 z-50 flex h-[min(76dvh,620px)] w-[calc(100vw-2rem)] max-w-[420px] flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl shadow-slate-900/10 sm:bottom-20 sm:right-5 sm:h-[min(78vh,620px)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#FFFBF0] px-4 py-3.5">
@@ -304,7 +307,7 @@ export function AskGauravAI() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder="Ask about projects, skills, achievements…"
-                  className="max-h-24 min-h-[44px] flex-1 resize-none rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#00171F] placeholder-[#5E6472]/60 focus:border-[#FFC107] focus:outline-none"
+                  className="max-h-24 min-h-[44px] flex-1 resize-none rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-2.5 text-base text-[#00171F] placeholder-[#5E6472]/60 focus:border-[#FFC107] focus:outline-none sm:text-sm"
                 />
                 <button
                   type="submit"

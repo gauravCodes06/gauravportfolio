@@ -161,6 +161,7 @@ export function Skills() {
                         key={skill.name}
                         initial={{ opacity: 0, x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
+                        whileHover={{ x: 3 }}
                         transition={{
                           duration: 0.22,
                           delay: catIdx * 0.04 + skillIdx * 0.03,
