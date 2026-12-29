@@ -1,0 +1,77 @@
+[
+  {
+    "id": "profile",
+    "title": "About Gaurav Mali",
+    "type": "profile",
+    "tags": ["about", "bio", "developer", "roles", "interests", "tagline", "linkedin", "contact", "email", "github"],
+    "content": "Gaurav Mali is a technology enthusiast and software developer whose tagline is 'Building Ideas. Engineering Possibilities.' He is positioned as a Software Developer, AI & Full-Stack Developer, Technology Innovator, Hackathon Achiever, and Problem Solver. His interests include software engineering, artificial intelligence, full-stack development, Android development, UI/UX, real-world problem solving, and hackathons. Verified LinkedIn: https://www.linkedin.com/in/mali-gaurav1606. GitHub: https://github.com/gauravCodes06. Email: gauravanilmali@gmail.com."
+  },
+  {
+    "id": "skills",
+    "title": "Candidate Technical Skills",
+    "type": "skills",
+    "tags": ["skills", "technologies", "stack", "languages", "java", "python", "c", "c++", "javascript", "html", "css", "react", "tailwind", "firebase", "sql", "rest", "api", "ai", "ml", "rag", "data visualization", "git", "github", "android studio", "vs code", "figma"],
+    "content": "Candidate skills listed in Gaurav's editable portfolio config (no fake percentages): Programming: Java, Python, C, C++, JavaScript. Frontend: HTML, CSS, React.js, Tailwind CSS. Backend & Database: Firebase, SQL, REST APIs. AI & Data: Artificial Intelligence, Machine Learning, RAG concepts, Data Visualization. Tools: Git, GitHub, Android Studio, VS Code, Figma."
+  },
+  {
+    "id": "project-notevault",
+    "title": "NoteVault",
+    "type": "project",
+    "route": "/projects/notevault",
+    "tags": ["notevault", "rag", "ai", "edtech", "handwritten", "pdf", "langchain", "faiss", "sentence transformers", "python", "react", "apcoer", "study", "quiz", "flashcard", "strongest", "project"],
+    "content": "NoteVault (Artificial Intelligence / Education Technology, Prototype) is an intelligent handwritten-notes study assistant designed to process handwritten PDF notes and help students understand study material through AI-powered question answering. Documented features include handwritten PDF upload, document processing, AI question answering, source-based answers, quiz generation, flashcard generation, and offline access consideration. Architecture uses RAG, Python, LangChain, FAISS, Sentence Transformers, and React."
+  },
+  {
+    "id": "project-ai-attention",
+    "title": "AI Attention Tracking",
+    "type": "project",
+    "route": "/projects/ai-attention-tracking",
+    "tags": ["attention", "tracking", "ai", "ml", "machine learning", "student", "engagement", "monitoring", "patil", "pimpri", "finalist", "project"],
+    "content": "AI Attention Tracking (AI / Machine Learning, Prototype) is an AI-powered student engagement monitoring solution designed to analyze student attention patterns and provide meaningful engagement insights and student-focused feedback. Reported achievement: Finalist at D.Y. Patil Pimpri Hackathon. Specific model architectures and accuracy percentages are not claimed without verified benchmark evidence."
+  },
+  {
+    "id": "project-fingenius",
+    "title": "FinGenius",
+    "type": "project",
+    "route": "/projects/fingenius",
+    "tags": ["fingenius", "fintech", "finance", "expense", "savings", "budget", "csv", "charts", "dark mode", "full-stack", "react", "project"],
+    "content": "FinGenius (FinTech / Full-Stack Development, In Development) is a personal finance management platform designed to help users monitor income, expenses, savings, and financial health. Documented features include a finance dashboard, transaction management, expense categorization, financial health scoring, reports and charts, CSV import/export, and dark mode."
+  },
+  {
+    "id": "project-placewell",
+    "title": "PlaceWell",
+    "type": "project",
+    "route": "/projects/placewell",
+    "tags": ["placewell", "android", "java", "firebase", "google maps", "household", "services", "chat", "order", "negotiation", "mobile", "app", "project"],
+    "content": "PlaceWell (Android / Application Development, Prototype) is an Android-based household services platform connecting customers, service providers, and administrators. Reported technology: Java, Firebase, and Google Maps API. Features include role-based dashboards, customer and provider management, real-time chat, order management, price negotiation, Google Maps integration, and order tracking."
+  },
+  {
+    "id": "project-farm2value",
+    "title": "Farm2Value",
+    "type": "project",
+    "route": "/projects/farm2value",
+    "tags": ["farm2value", "agritech", "agriculture", "farmer", "agroshare", "machinery", "crop", "profit", "marketplace", "ai", "react", "vite", "tailwind", "firebase", "zustand", "recharts", "strongest", "project"],
+    "content": "Farm2Value (Agritech / AI, Concept) is an AI-powered agricultural platform designed to help farmers reduce machinery costs, make smarter crop-selling decisions, and connect directly with customers. It has four modules: (1) AgroShare for machinery discovery, rental, and bookings; (2) AI Crop Profit Advisor comparing raw crop sales vs. value-added processing with estimated revenue, expenses, and potential profit; (3) Direct Farm Marketplace for fresh and processed produce; and (4) Smart Farmer Dashboard. Planned/reported stack: React.js, Vite, Tailwind CSS, Firebase, Zustand, Recharts, and AI integration. It is transparently presented as a Concept until deployed modules are verified."
+  },
+  {
+    "id": "achievements",
+    "title": "Hackathons & Achievements",
+    "type": "achievement",
+    "tags": ["hackathon", "achievement", "award", "prize", "genesis", "impact", "jspm", "akatsuki", "dypdpu", "cascade", "iiit", "nagpur", "jury", "tantrafiesta", "technex", "pallotti", "hack_kumbh", "ycce", "notevault", "apcoer", "attention", "patil"],
+    "content": "Verified hackathon achievements from LinkedIn: (1) GENESIS – The Hackathon (IMPACT 2026, JSPM RSCOE, 7–8 Oct 2026): 1st Place, ₹20,000 cash prize (25/25 quiz, 4 DSA problems in 22 min, 12-hour Digital Health Record System finale). (2) Team Akatsuki – DYPDPU: Open Innovation Domain Winners, ₹50,000 cash prize + goodies. (3) CASCADE 2026 – IIIT Nagpur (TantraFiesta 2026, CRISPR × ELEVATE): 2 Domain Wins (Disaster Management & The City That Sleeps While You Work), ₹80,000 combined cash prizes. (4) TECHNEX 2026 (St. Vincent Pallotti College, Nagpur, 19–20 Dec 2026): Team Akatsuki Software Hackathon Winners (₹80,000 prize pool event). (5) Hack_Kumbh 1.0 (YCCE Nagpur): Domain Track Winner — 'Most Prominent Startup Idea' (Top 50 out of 600+ teams). (6) NoteVault at APCOER Hackathon: 2nd Rank. (7) AI Attention Tracking at D.Y. Patil Pimpri Hackathon: Finalist."
+  },
+  {
+    "id": "education-experience",
+    "title": "Education & Experience",
+    "type": "timeline",
+    "tags": ["education", "experience", "university", "college", "jspm", "pune", "innovationshub", "nashik", "work", "job", "internship", "degree"],
+    "content": "Education: B.Tech in Computer Science and Engineering at JSPM University, Pune (2025 – May 2028). Previous education: Diploma in Computer Science and Engineering (MSBTE) at R. C. Patel College of Engineering and Polytechnic, Shirpur, Maharashtra (2022 – May 2025). Experience: Onsite Industrial Training / Internship in Android Application Development at InnovationsHub Services Pvt. Ltd., Nashik, Maharashtra (May 2024 – Jul 2024), working on real-time company projects."
+  },
+  {
+    "id": "contact",
+    "title": "Contact Gaurav Mali",
+    "type": "contact",
+    "tags": ["contact", "hire", "reach", "email", "linkedin", "github", "resume", "cv", "message"],
+    "content": "You can connect with Gaurav Mali on LinkedIn (https://www.linkedin.com/in/mali-gaurav1606), GitHub (https://github.com/gauravCodes06), via email (gauravanilmali@gmail.com), or through the portfolio's Contact form section."
+  }
+]
