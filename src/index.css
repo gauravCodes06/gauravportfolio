@@ -119,6 +119,16 @@ body {
   white-space: nowrap;
 }
 
+/* Hide scrollbar cleanly on horizontal mobile tab strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Forced Colors / High Contrast Mode fallbacks */
 @media (forced-colors: active) {
   .card-surface {

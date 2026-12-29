@@ -133,6 +133,35 @@ export function Navbar({
         </button>
       </div>
 
+      {/* Mobile-only always-visible horizontal tab bar (desktop unchanged) */}
+      <nav
+        aria-label="Mobile section tabs"
+        className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-[#E2E8F0]/70 bg-[#FFFFFF]/95 px-3 py-1.5 lg:hidden"
+      >
+        {navLinks.map((item) => {
+          const isActive = currentTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleNavClick(item.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`relative shrink-0 whitespace-nowrap px-3 py-2 text-[13px] font-medium tracking-wide transition-colors ${
+                isActive ? 'text-[#00171F]' : 'text-[#5E6472]'
+              }`}
+            >
+              {item.label}
+              {isActive ? (
+                <span
+                  className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-[#FFC107]"
+                  aria-hidden="true"
+                />
+              ) : null}
+            </button>
+          );
+        })}
+      </nav>
+
       {/* Full-width hairline + live 2px scroll-progress bar */}
       <div className="relative h-px w-full bg-[#E2E8F0]">
         <motion.div
