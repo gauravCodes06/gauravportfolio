@@ -63,12 +63,12 @@ export function Navbar({
           : 'bg-[#FFFFFF]/78 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-[68px] lg:px-10">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-2 px-4 sm:px-8 lg:h-[68px] lg:px-10">
         {/* Bold uppercase wordmark */}
         <Link
           to="/"
           onClick={() => handleNavClick('home')}
-          className="group flex items-center gap-2.5 text-base font-bold uppercase tracking-[0.16em] text-[#00171F] sm:text-lg lg:gap-2 lg:text-sm"
+          className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-bold uppercase tracking-[0.12em] text-[#00171F] sm:gap-2.5 sm:text-lg sm:tracking-[0.16em] lg:gap-2 lg:text-sm"
         >
           <span>{profile.displayName}</span>
           <span
@@ -120,17 +120,30 @@ export function Navbar({
           </button>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#FFFBF0] text-[#00171F] lg:hidden"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-menu"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        {/* Mobile / Tablet Contact CTA + menu button */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
+          <button
+            type="button"
+            onClick={() => handleNavClick('contact')}
+            className="group inline-flex min-h-[40px] items-center gap-1 rounded-full bg-[#FFC107] px-3.5 py-2 text-xs font-semibold tracking-wide text-[#00171F] transition-colors hover:bg-[#E5AD06] sm:min-h-[44px] sm:gap-1.5 sm:px-5 sm:text-sm"
+          >
+            <span>Contact</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4"
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#FFFBF0] text-[#00171F] sm:h-12 sm:w-12"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {mobileOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile-only always-visible centered horizontal tab bar (desktop unchanged) */}
